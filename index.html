@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Developer &amp; Cybersecurity Specialist | Custom Apps &amp; C Tooling</title>
+  <meta name="description" content="Freelance full-stack web applications, Cloudflare Workers APIs, security hardening, and open-source C/PS4 networking payloads.">
+  <style>
+    :root {
+      --bg: #090c12;
+      --surface: #111622;
+      --surface-hover: #171e2e;
+      --border: #20293a;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --success: #10b981;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, rgba(59,130,246,0.09), transparent 45%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Navbar */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(9, 12, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 62px; gap: 12px;
+    }
+    .logo {
+      font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px;
+      font-family: ui-monospace, Menlo, monospace;
+    }
+    .logo-dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: var(--success); box-shadow: 0 0 10px var(--success);
+    }
+    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 10px 18px; border-radius: 8px; font-size: 14px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: background 0.15s, border-color 0.15s; cursor: pointer; font-family: inherit;
+    }
+    .btn:hover { background: var(--surface-hover); border-color: #33415c; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { background: var(--accent-hover); }
+    .btn.sm { padding: 6px 12px; font-size: 13px; }
+
+    /* Hero */
+    .hero { padding: 72px 0 56px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12px; font-weight: 600; color: #93c5fd;
+      background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 46px); line-height: 1.15; letter-spacing: -0.02em;
+      max-width: 800px; margin: 0 auto 16px;
+    }
+    .hero p {
+      font-size: clamp(15px, 2.2vw, 18px); color: var(--muted);
+      max-width: 650px; margin: 0 auto 28px;
+    }
+    .hero-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+    /* Sections */
+    section { padding: 48px 0; border-top: 1px solid var(--border); }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { font-size: 24px; margin-bottom: 6px; }
+    .sec-head p { color: var(--muted); font-size: 15px; }
+
+    /* Grids & Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .card:hover { background: var(--surface-hover); border-color: #2f3c54; }
+    .card-icon {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: rgba(59, 130, 246, 0.12); color: #60a5fa;
+      border: 1px solid rgba(59, 130, 246, 0.28);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .card h3 { font-size: 17px; }
+    .lang-pill {
+      font-size: 11px; font-weight: 600; color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 1px 8px; border-radius: 999px; font-family: ui-monospace, Menlo, monospace;
+    }
+    .card p { font-size: 14px; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      font-size: 11px; padding: 2px 8px; border-radius: 6px;
+      background: #182030; color: #9fb0c7; border: 1px solid #283347;
+      font-family: ui-monospace, Menlo, monospace;
+    }
+
+    /* Contact Box */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(59,130,246,0.12), rgba(16,185,129,0.06));
+      border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 16px;
+      padding: 36px 24px; text-align: center;
+    }
+    .cta-box h2 { font-size: 26px; margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); max-width: 560px; margin: 0 auto 24px; font-size: 15px; }
+    .contact-links { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btc-box {
+      margin-top: 22px; font-size: 12px; color: var(--muted);
+      font-family: ui-monospace, Menlo, monospace; word-break: break-all;
+    }
+
+    footer {
+      padding: 28px 0 40px; border-top: 1px solid var(--border);
+      text-align: center; font-size: 13px; color: var(--muted);
+    }
+    @media (max-width: 600px) {
+      .nav-links a.hide-sm { display: none; }
+      .hero { padding: 52px 0 40px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="logo-dot"></span><span>@cutiefly</span></a>
+      <nav class="nav-links">
+        <a href="#services" class="hide-sm">Services</a>
+        <a href="#projects" class="hide-sm">Projects</a>
+        <a href="https://github.com/jessyclement2026" target="_blank" rel="noopener noreferrer" class="hide-sm">GitHub</a>
+        <a href="#contact" class="btn primary sm">Hire Me</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <div class="pill">Available for Freelance &amp; Custom Tooling</div>
+      <h1>Web Developer, Edge API Engineer &amp; Cybersecurity Specialist</h1>
+      <p>I build fast, self-contained software without unnecessary bloat—from responsive web applications, Stremio add-ons, and Cloudflare Workers APIs to low-level C networking daemons and PS4 homebrew payloads.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn primary">Start a Project</a>
+        <a href="#projects" class="btn">Explore Projects</a>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="sec-head">
+        <h2>Services</h2>
+        <p>Focused engineering solutions delivered fast with clean, maintainable code.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Custom Web Apps &amp; Stremio Add-ons</h3>
+            <p>Fast, mobile-friendly single-page applications, custom media catalog add-ons, admin panels, and client portals built without framework bloat.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">HTML5 / CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Stremio SDK</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>Cloudflare Workers &amp; Payment APIs</h3>
+            <p>Serverless edge backends, custom license/auth verification systems, webhook pipelines, and payment gateway integrations.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">Cloudflare Workers</span>
+            <span class="tag">Edge KV / D1</span>
+            <span class="tag">Webhooks</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Web &amp; Code Security Hardening</h3>
+            <p>Input sanitization reviews, cookie/session security checks, API hardening, and memory-safety audits for web and C codebases.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">AppSec</span>
+            <span class="tag">C Audits</span>
+            <span class="tag">Auth Hardening</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+            </div>
+            <h3>Custom C &amp; Embedded Tooling</h3>
+            <p>Lightweight HTTP/SOCKS proxies, libcurl transfer utilities, hardware video streamers, and custom PS4 homebrew payloads.</p>
+          </div>
+          <div class="tags">
+            <span class="tag">C / POSIX</span>
+            <span class="tag">libcurl / TLS</span>
+            <span class="tag">PS4 SDK</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects">
+      <div class="sec-head">
+        <h2>PS4 Payloads &amp; C Tooling</h2>
+        <p>Self-contained C payloads built for speed, low latency, and zero external runtime dependencies.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>ps4-catalog</h3>
+              <span class="lang-pill">C</span>
+            </div>
+            <p>PS4 payload hosting a browser-based catalog UI for custom <code>GAMES.json</code> feeds, with session cookie support, instant CUSA/region search, background <code>libcurl</code> downloads, and native PKG installation.</p>
+            <div class="tags">
+              <span class="tag">libcurl</span>
+              <span class="tag">Mbed-TLS</span>
+              <span class="tag">Embedded Web UI</span>
+            </div>
+          </div>
+          <div>
+            <a href="https://github.com/jessyclement2026/ps4-catalog" target="_blank" rel="noopener noreferrer" class="btn sm">View on GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>ps4-stream</h3>
+              <span class="lang-pill">C</span>
+            </div>
+            <p>Ultra-low-latency 720p60/1080p60 hardware H.264 MPEG-TS live streamer payload for jailbroken PS4s. Stream directly to <code>mpv</code>, <code>ffplay</code>, or VLC on any device with ~20–40 ms latency.</p>
+            <div class="tags">
+              <span class="tag">Hardware H.264</span>
+              <span class="tag">MPEG-TS</span>
+              <span class="tag">Low Latency</span>
+            </div>
+          </div>
+          <div>
+            <a href="https://github.com/jessyclement2026/ps4-stream" target="_blank" rel="noopener noreferrer" class="btn sm">View on GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>ps4-webshell</h3>
+              <span class="lang-pill">C</span>
+            </div>
+            <p>Lightweight, self-contained PS4 web terminal &amp; file manager payload written in C. Embeds a dark-mode browser UI into a single ELF to browse files, edit configs, stream uploads/downloads, and manage processes.</p>
+            <div class="tags">
+              <span class="tag">Web Terminal</span>
+              <span class="tag">File Manager</span>
+              <span class="tag">Single ELF</span>
+            </div>
+          </div>
+          <div>
+            <a href="https://github.com/jessyclement2026/ps4-webshell" target="_blank" rel="noopener noreferrer" class="btn sm">View on GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>ps4-tor</h3>
+              <span class="lang-pill">C</span>
+            </div>
+            <p>Native C-Tor background daemon payload (<code>.elf</code>) for jailbroken PS4s with local SOCKS5 (<code>9050</code>) and HTTP Tunnel (<code>8118</code>) proxies.</p>
+            <div class="tags">
+              <span class="tag">Tor Daemon</span>
+              <span class="tag">SOCKS5 :9050</span>
+              <span class="tag">HTTP :8118</span>
+            </div>
+          </div>
+          <div>
+            <a href="https://github.com/jessyclement2026/ps4-tor" target="_blank" rel="noopener noreferrer" class="btn sm">View on GitHub ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>ps4-webtor</h3>
+              <span class="lang-pill">C</span>
+            </div>
+            <p>PS4 companion web proxy payload (<code>.elf</code>) for browsing <code>.onion</code> and modern HTTPS sites directly inside the stock PS4 web browser.</p>
+            <div class="tags">
+              <span class="tag">Web Proxy</span>
+              <span class="tag">.onion Routing</span>
+              <span class="tag">Modern HTTPS</span>
+            </div>
+          </div>
+          <div>
+            <a href="https://github.com/jessyclement2026/ps4-webtor" target="_blank" rel="noopener noreferrer" class="btn sm">View on GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stremio">
+      <div class="sec-head">
+        <h2>Stremio Add-ons</h2>
+        <p>High-availability streaming catalogs and edge-powered Stremio add-ons updated daily.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>All IPTV</h3>
+              <span class="lang-pill">Stremio</span>
+            </div>
+            <p>Watch 12,000+ daily updated premium IPTV channels in English, Spanish, Russian, French, German, Hindi, Chinese and other languages. Explore categories like Movies, Series, Sports, Cooking, Music, Anime and other genres.</p>
+            <div class="tags">
+              <span class="tag">12,000+ Channels</span>
+              <span class="tag">Multi-Language</span>
+              <span class="tag">Daily Updates</span>
+            </div>
+          </div>
+          <div>
+            <a href="https://stremio-addons.net/addons/all-iptv" target="_blank" rel="noopener noreferrer" class="btn sm">View on Stremio Addons ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>3D Movies</h3>
+              <span class="lang-pill">Stremio</span>
+            </div>
+            <p>Stream the ultimate 3D experience. Watch premium 1080p SBS (side-by-side) and OU (over-under) movies, updated daily on your Meta Quest, Google Cardboard, VR BOX or 3D TV from LG and Samsung.</p>
+            <div class="tags">
+              <span class="tag">1080p SBS / OU</span>
+              <span class="tag">Meta Quest / VR</span>
+              <span class="tag">3D TV</span>
+            </div>
+          </div>
+          <div>
+            <a href="https://stremio-addons.net/addons/3d-movies" target="_blank" rel="noopener noreferrer" class="btn sm">View on Stremio Addons ↗</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-top">
+              <h3>Best Torrents</h3>
+              <span class="lang-pill">Stremio</span>
+            </div>
+            <p>Stream the ultimate movie experience. Watch premium 1080p HD movies, updated daily.</p>
+            <div class="tags">
+              <span class="tag">1080p HD</span>
+              <span class="tag">Daily Catalog</span>
+              <span class="tag">Fast Streams</span>
+            </div>
+          </div>
+          <div>
+            <a href="https://stremio-addons.net/addons/best-torrents" target="_blank" rel="noopener noreferrer" class="btn sm">View on Stremio Addons ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="cta-box">
+        <h2>Have a Project in Mind?</h2>
+        <p>Available for freelance web development, Stremio add-ons, Cloudflare Workers APIs, security reviews, and custom C tooling. Reach out directly for a fast quote.</p>
+        <div class="contact-links">
+          <a href="mailto:you@example.com" class="btn primary">Email</a>
+          <a href="https://github.com/jessyclement2026" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
+          <a href="https://brewology.com" target="_blank" rel="noopener noreferrer" class="btn">Brewology Store</a>
+          <a href="https://stremio-addons.net/users/stremiodev/lists/starred-addons" target="_blank" rel="noopener noreferrer" class="btn">Stremio Addons</a>
+          <button id="discordBtn" type="button" class="btn" data-handle="yourusername">Discord: yourusername</button>
+        </div>
+        <div class="btc-box">
+          Support Open-Source Work (BTC): bc1qt9wxjtq6th3nxmkwg5pa8jhskrn29z6zd7nvum
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    Built with clean, dependency-free HTML &amp; CSS • Hosted on GitHub Pages
+  </footer>
+
+  <script>
+    const dBtn = document.getElementById('discordBtn');
+    if (dBtn) {
+      dBtn.onclick = async () => {
+        const handle = dBtn.dataset.handle;
+        try { await navigator.clipboard.writeText(handle); } catch {}
+        dBtn.textContent = 'Copied: ' + handle;
+        setTimeout(() => (dBtn.textContent = 'Discord: ' + handle), 1800);
+      };
+    }
+  </script>
+</body>
+</html>
